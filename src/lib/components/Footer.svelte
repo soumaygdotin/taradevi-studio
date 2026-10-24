@@ -44,20 +44,14 @@
 
 <style>
   .footer {
-    --footer-text: var(--color-text);
-    --footer-muted: var(--color-muted);
-    --footer-rule: rgba(23, 22, 18, 0.16);
-    margin-top: clamp(5rem, 10vw, 10rem);
-    background:
-      radial-gradient(circle at 85% 20%, rgba(229, 223, 235, 0.72), transparent 28rem),
-      linear-gradient(135deg, #e8dfd2, #eee7dc);
-    color: var(--footer-text);
+    border-top: 1px solid var(--color-border);
+    margin-top: 8rem;
   }
 
   .footer-inner {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding: clamp(4rem, 8vw, 7.5rem) var(--page-pad) 2.5rem;
+    padding: 5rem var(--page-pad) 3rem;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -65,11 +59,10 @@
 
   /* CTA block */
   .footer-cta-block {
-    display: grid;
-    grid-template-columns: minmax(7rem, 0.28fr) 1fr;
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: start;
-    padding-bottom: clamp(4rem, 8vw, 7rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 4rem;
   }
 
   .footer-label {
@@ -77,24 +70,23 @@
     font-size: 0.68rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: var(--footer-muted);
+    color: var(--color-muted);
     font-weight: 400;
   }
 
   .footer-cta {
     font-family: var(--font-display);
-    font-size: clamp(3rem, 7vw, 6.8rem);
+    font-size: clamp(2.4rem, 5vw, 4rem);
     font-style: normal;
     font-weight: 300;
-    color: var(--footer-text);
-    line-height: 1.06;
-    letter-spacing: -0.035em;
-    max-width: 980px;
+    color: var(--color-text);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
   /* Divider */
   .footer-rule {
-    border-top: 1px solid var(--footer-rule);
+    border-top: 1px solid var(--color-border);
   }
 
   /* Bottom row */
@@ -102,7 +94,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 2rem 0;
+    padding: 2.5rem 0 2rem;
     gap: 2rem;
   }
 
@@ -113,45 +105,45 @@
   }
 
   .footer-monogram {
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.75rem;
+    height: 2.75rem;
     opacity: 0.9;
     flex-shrink: 0;
   }
 
   .footer-name {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 300;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--footer-text);
+    color: var(--color-text);
     line-height: 1;
   }
 
   /* Contact links */
   .footer-contact {
     display: flex;
-    align-items: center;
-    gap: clamp(1.25rem, 4vw, 3.5rem);
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
   }
 
   .footer-email,
   .footer-linkedin {
     font-family: var(--font-body);
     font-size: 0.78rem;
-    color: var(--footer-muted);
+    color: var(--color-muted);
     letter-spacing: 0.08em;
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    transition: color 0.25s ease, transform 0.25s ease;
+    transition: color 0.25s;
   }
 
   .footer-email:hover,
   .footer-linkedin:hover {
-    color: var(--footer-text);
-    transform: translateY(-2px);
+    color: var(--color-text);
   }
 
   .footer-email i,
@@ -166,20 +158,15 @@
     font-size: 0.6rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--footer-muted);
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--footer-rule);
+    color: var(--color-muted);
+    opacity: 0.6;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
   }
 
   @media (max-width: 640px) {
-    .footer-cta-block {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-
     .footer-cta {
-      font-size: clamp(2.6rem, 12vw, 4rem);
-      line-height: 1.08;
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
     }
 
     .footer-bottom {
@@ -188,7 +175,6 @@
     }
 
     .footer-contact {
-      flex-direction: column;
       align-items: flex-start;
     }
   }
